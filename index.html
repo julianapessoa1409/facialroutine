@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>My Skincare Ritual</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg: #0f0a0d;
+  --surface: #1a1118;
+  --card: #221620;
+  --border: #3a2535;
+  --gold: #d4a84b;
+  --gold-light: #f0cc7a;
+  --blush: #e8b4a0;
+  --rose: #c47a6a;
+  --cream: #f5ede6;
+  --text: #f0e8e2;
+  --muted: #9a7a88;
+  --sage: #8aaa8c;
+  --am: #d4883a;
+  --pm: #7a5aaa;
+  --new: #d4a84b;
+}
+
+html, body {
+  width: 100%; max-width: 430px; margin: 0 auto;
+  min-height: 100vh; background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text); overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── STATUS BAR ── */
+.status-bar {
+  height: 44px; background: var(--bg);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 12px; font-weight: 600;
+  color: var(--text);
+}
+.status-time { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+.status-icons { display: flex; gap: 6px; align-items: center; }
+.status-icons svg { width: 16px; height: 12px; fill: var(--text); }
+
+/* ── HEADER ── */
+.app-header {
+  padding: 16px 22px 14px;
+  background: linear-gradient(180deg, var(--bg) 0%, transparent 100%);
+  position: relative;
+}
+.app-header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 22px; right: 22px;
+  height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.app-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 400;
+  color: var(--cream); line-height: 1.1;
+}
+.app-title em { font-style: italic; color: var(--gold); }
+.header-badge {
+  background: linear-gradient(135deg, #2a1a35, #1a1025);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 5px 12px; font-size: 10px;
+  color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;
+  margin-top: 4px;
+}
+.today-label {
+  font-size: 11px; color: var(--muted);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-top: 6px;
+}
+.today-day {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; color: var(--blush);
+  margin-top: 1px;
+}
+
+/* ── DAY STRIP ── */
+.day-strip {
+  padding: 16px 0 12px;
+  overflow-x: auto; display: flex; gap: 8px;
+  padding-left: 22px; padding-right: 22px;
+  scrollbar-width: none;
+}
+.day-strip::-webkit-scrollbar { display: none; }
+.day-btn {
+  flex-shrink: 0; display: flex; flex-direction: column;
+  align-items: center; gap: 4px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 10px 14px;
+  cursor: pointer; transition: all 0.2s ease;
+  min-width: 52px;
+}
+.day-btn.active {
+  background: linear-gradient(135deg, #2d1a3a, #1e1228);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(212,168,75,0.2);
+}
+.day-btn .day-initial {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted);
+}
+.day-btn.active .day-initial { color: var(--gold); }
+.day-btn .day-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border);
+}
+.day-btn.active .day-dot { background: var(--gold); }
+.day-btn .day-name {
+  font-size: 9px; color: var(--muted);
+  letter-spacing: 0.5px;
+}
+.day-btn.active .day-name { color: var(--gold-light); }
+
+/* ── SESSION TOGGLE ── */
+.session-toggle {
+  display: flex; gap: 10px;
+  padding: 0 22px 16px;
+}
+.session-btn {
+  flex: 1; display: flex; align-items: center;
+  justify-content: center; gap: 8px;
+  padding: 12px; border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer; transition: all 0.25s;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--muted);
+}
+.session-btn.active-am {
+  background: linear-gradient(135deg, #2e1c10, #1e1008);
+  border-color: var(--am);
+  color: var(--am);
+  box-shadow: 0 4px 16px rgba(212,136,58,0.2);
+}
+.session-btn.active-pm {
+  background: linear-gradient(135deg, #1e1230, #140d22);
+  border-color: var(--pm);
+  color: #a888d8;
+  box-shadow: 0 4px 16px rgba(122,90,170,0.2);
+}
+.session-icon { font-size: 16px; }
+
+/* ── SCROLL AREA ── */
+.scroll-area {
+  padding: 0 22px 100px;
+  overflow-y: auto;
+}
+
+/* ── SESSION INFO BAR ── */
+.session-info {
+  display: flex; align-items: center;
+  gap: 10px; margin-bottom: 16px;
+  padding: 10px 14px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.session-info .si-icon { font-size: 20px; }
+.session-info .si-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--cream);
+}
+.session-info .si-sub {
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 0.8px; text-transform: uppercase;
+  margin-top: 1px;
+}
+
+/* ── STEP CARD ── */
+.step-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 14px 16px;
+  margin-bottom: 10px; display: flex;
+  gap: 14px; align-items: flex-start;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.step-card:active { transform: scale(0.98); }
+.step-card.is-new { border-left: 3px solid var(--gold); }
+.step-card.done { opacity: 0.5; }
+.step-card.done .step-num { background: var(--sage) !important; border-color: var(--sage) !important; }
+.step-card.done::after {
+  content: ''; position: absolute;
+  top: 50%; left: 16px; right: 16px; height: 1px;
+  background: var(--muted); opacity: 0.4;
+}
+
+.step-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+  margin-top: 1px;
+}
+.am-num { background: rgba(212,136,58,0.15); color: var(--am); border: 1.5px solid rgba(212,136,58,0.4); }
+.pm-num { background: rgba(122,90,170,0.15); color: #a888d8; border: 1.5px solid rgba(122,90,170,0.4); }
+.done-num { background: rgba(138,170,140,0.15) !important; color: var(--sage) !important; border-color: var(--sage) !important; }
+
+.step-content { flex: 1; }
+.step-name {
+  font-size: 13.5px; font-weight: 600;
+  color: var(--text); line-height: 1.3;
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+}
+.step-brand {
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-top: 2px;
+}
+.step-note {
+  font-size: 11.5px; color: var(--muted);
+  margin-top: 5px; line-height: 1.55;
+  font-style: italic;
+}
+
+/* tags */
+.tag {
+  display: inline-block; border-radius: 8px;
+  font-size: 9px; padding: 2px 7px;
+  font-weight: 700; letter-spacing: 0.5px;
+  text-transform: uppercase; font-style: normal;
+}
+.tag-spf { background: rgba(212,168,75,0.2); color: var(--gold); border: 1px solid rgba(212,168,75,0.3); }
+.tag-key { background: rgba(196,122,106,0.2); color: var(--blush); border: 1px solid rgba(196,122,106,0.3); }
+.tag-new { background: rgba(212,168,75,0.15); color: var(--gold-light); border: 1px solid rgba(212,168,75,0.25); }
+.tag-mask { background: rgba(138,170,140,0.2); color: var(--sage); border: 1px solid rgba(138,170,140,0.3); }
+.tag-device { background: rgba(138,170,140,0.2); color: var(--sage); border: 1px solid rgba(138,170,140,0.3); }
+
+/* check box */
+.step-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid var(--border); flex-shrink: 0;
+  margin-top: 4px; display: flex; align-items: center;
+  justify-content: center; transition: all 0.2s;
+}
+.step-card.done .step-check {
+  background: var(--sage); border-color: var(--sage);
+}
+.step-check svg { display: none; }
+.step-card.done .step-check svg { display: block; }
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  padding: 0 22px 14px;
+}
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--muted);
+  margin-bottom: 7px; letter-spacing: 0.5px;
+}
+.progress-label span { color: var(--gold); font-weight: 600; }
+.progress-track {
+  height: 4px; background: var(--border);
+  border-radius: 4px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── SPECIAL NOTE ── */
+.special-note {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 1px solid #2a2a4e; border-radius: 14px;
+  padding: 12px 16px; margin-bottom: 14px;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.special-note .sn-icon { font-size: 18px; flex-shrink: 0; }
+.special-note .sn-text { font-size: 11.5px; color: #9090cc; line-height: 1.6; }
+.special-note .sn-title { font-size: 11px; font-weight: 700; color: #b0b0ff; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  background: rgba(15,10,13,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex; padding: 8px 0 20px;
+  z-index: 100;
+}
+.nav-btn {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 4px;
+  padding: 8px 0; cursor: pointer;
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 0.5px; transition: color 0.2s;
+}
+.nav-btn.active { color: var(--gold); }
+.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn span { font-size: 10px; }
+
+/* ── WEEK VIEW ── */
+.week-view { display: none; padding: 0 22px 100px; }
+.week-view.visible { display: block; }
+
+.week-day-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; margin-bottom: 12px; overflow: hidden;
+}
+.wdc-header {
+  padding: 14px 18px; display: flex;
+  justify-content: space-between; align-items: center;
+  cursor: pointer;
+}
+.wdc-day {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; color: var(--cream);
+}
+.wdc-tags { display: flex; gap: 6px; }
+.wdc-body { padding: 0 18px 14px; display: none; }
+.wdc-body.open { display: block; }
+.wdc-section { margin-bottom: 10px; }
+.wdc-label {
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 6px; font-weight: 700;
+}
+.wdc-label.am-label { color: var(--am); }
+.wdc-label.pm-label { color: #a888d8; }
+.wdc-step {
+  font-size: 12px; color: var(--muted);
+  padding: 4px 0; border-bottom: 1px solid rgba(58,37,53,0.5);
+  line-height: 1.4;
+}
+.wdc-step:last-child { border-bottom: none; }
+.wdc-step strong { color: var(--text); font-weight: 500; }
+.chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+.chevron.open { transform: rotate(180deg); }
+
+/* ── TIPS VIEW ── */
+.tips-view { display: none; padding: 0 22px 100px; }
+.tips-view.visible { display: block; }
+.tip-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+}
+.tip-card .tip-icon { font-size: 24px; margin-bottom: 8px; }
+.tip-card .tip-title { font-size: 13px; font-weight: 700; color: var(--cream); margin-bottom: 6px; }
+.tip-card .tip-body { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* ── CONFLICTS VIEW ── */
+.conflicts-view { display: none; padding: 0 22px 100px; }
+.conflicts-view.visible { display: block; }
+.conflict-card {
+  background: rgba(180,40,40,0.08); border: 1px solid rgba(180,80,80,0.3);
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+}
+.conflict-card .cf-title { font-size: 12px; font-weight: 700; color: #e88888; margin-bottom: 6px; }
+.conflict-card .cf-body { font-size: 11.5px; color: #b07070; line-height: 1.65; }
+
+/* ── PAGE TITLES ── */
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; color: var(--cream);
+  padding: 20px 22px 16px; line-height: 1.2;
+}
+.page-title em { font-style: italic; color: var(--gold); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--sage); color: white;
+  padding: 10px 20px; border-radius: 30px;
+  font-size: 12px; font-weight: 600;
+  opacity: 0; transition: all 0.3s;
+  pointer-events: none; z-index: 200;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); padding: 4px 0 10px;
+  font-weight: 600;
+}
+
+/* animations */
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.step-card { animation: fadeIn 0.3s ease forwards; }
+
+/* home view */
+#home-view { display: block; }
+#week-view, #tips-view, #conflicts-view { display: none; }
+</style>
+</head>
+<body>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <div class="status-time" id="clock">9:41</div>
+  <div class="status-icons">
+    <svg viewBox="0 0 24 12"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="5" y="1" width="4" height="10" rx="1"/><rect x="10" y="0" width="4" height="12" rx="1"/><rect x="15" y="2" width="4" height="8" rx="1"/></svg>
+    <svg viewBox="0 0 24 12"><path d="M12 2C7 2 3 5 1 9l2 2c1.5-3 4.5-5 9-5s7.5 2 9 5l2-2C21 5 17 2 12 2zm0 4c-3 0-5.5 1.5-7 4l2 2c1-2 2.8-3 5-3s4 1 5 3l2-2c-1.5-2.5-4-4-7-4zm0 4c-1.5 0-2.8.7-3.5 2L12 16l3.5-4c-.7-1.3-2-2-3.5-2z"/></svg>
+    <svg viewBox="0 0 25 12"><rect x="0" y="2" width="22" height="8" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor"/><rect x="1.5" y="3.5" width="16" height="5" rx="1" fill="currentColor"/></svg>
+  </div>
+</div>
+
+<!-- HOME VIEW -->
+<div id="home-view">
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="header-top">
+      <div>
+        <div class="app-title">My <em>Ritual</em></div>
+        <div class="today-label">Today</div>
+        <div class="today-day" id="today-display">Monday</div>
+      </div>
+      <div class="header-badge">26 Products</div>
+    </div>
+  </div>
+
+  <!-- DAY STRIP -->
+  <div class="day-strip" id="day-strip">
+    <div class="day-btn active" onclick="selectDay(0,this)">
+      <div class="day-initial">Mo</div>
+      <div class="day-dot"></div>
+      <div class="day-name">Mon</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(1,this)">
+      <div class="day-initial">Tu</div>
+      <div class="day-dot"></div>
+      <div class="day-name">Tue</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(2,this)">
+      <div class="day-initial">We</div>
+      <div class="day-dot"></div>
+      <div class="day-name">Wed</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(3,this)">
+      <div class="day-initial">Th</div>
+      <div class="day-dot"></div>
+      <div class="day-name">Thu</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(4,this)">
+      <div class="day-initial">Fr</div>
+      <div class="day-dot"></div>
+      <div class="day-name">Fri</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(5,this)">
+      <div class="day-initial">Sa</div>
+      <div class="day-dot"></div>
+      <div class="day-name">Sat</div>
+    </div>
+    <div class="day-btn" onclick="selectDay(6,this)">
+      <div class="day-initial">Su</div>
+      <div class="day-dot"></div>
+      <div class="day-name">Sun</div>
+    </div>
+  </div>
+
+  <!-- SESSION TOGGLE -->
+  <div class="session-toggle">
+    <div class="session-btn active-am" id="btn-am" onclick="selectSession('am')">
+      <span class="session-icon">☀️</span> Morning
+    </div>
+    <div class="session-btn" id="btn-pm" onclick="selectSession('pm')">
+      <span class="session-icon">🌙</span> Night
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="prog-label">0 of 0 steps done</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- SCROLL AREA -->
+  <div class="scroll-area" id="steps-container"></div>
+</div>
+
+<!-- WEEK VIEW -->
+<div id="week-view">
+  <div class="page-title">Weekly <em>Overview</em></div>
+  <div style="padding:0 22px 100px;" id="week-content"></div>
+</div>
+
+<!-- TIPS VIEW -->
+<div id="tips-view">
+  <div class="page-title"><em>Pro</em> Tips</div>
+  <div class="tips-view visible" id="tips-content"></div>
+</div>
+
+<!-- CONFLICTS VIEW (accessed via tips) -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-btn active" id="nav-home" onclick="switchView('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    <span>Today</span>
+  </div>
+  <div class="nav-btn" id="nav-week" onclick="switchView('week')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Week</span>
+  </div>
+  <div class="nav-btn" id="nav-tips" onclick="switchView('tips')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>Tips</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+const routines = {
+  0: { // MONDAY
+    am: {
+      sub: 'Vitamin C · PDRN Hydration · Protect',
+      special: null,
+      steps: [
+        { name:'Gentle Cleanser', brand:'', note:'Gentle water-based cleanser as first step.', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'Swipe gently — PDRN + collagen prep layer.', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'Pat in — preps + brightens.', tags:[] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'Apply to slightly damp skin.', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'PDRN + HA early serum — plumping and regenerating.', tags:['new'] },
+        { name:'Black Rice Hyaluronic Serum', brand:'Haruharu Wonder', note:'Antioxidant + hydration boost layer.', tags:[] },
+        { name:'Ascorbyl Glucoside 12%', brand:'The Ordinary', note:'AM only. Brighten + collagen stimulation.', tags:['key'] },
+        { name:'Caffeine Solution 5% — Eye area', brand:'The Ordinary', note:'Tap gently around orbital bone. Depuffs.', tags:[] },
+        { name:'Deep Vita C Capsule Cream', brand:'Medicube', note:'Brightening moisturizer. Completes Vitamin C stack.', tags:[] },
+        { name:'Round Lab SPF 50+', brand:'Round Lab', note:'Last step always. Use Mon / Wed / Fri / Sun.', tags:['spf','new'] },
+      ]
+    },
+    pm: {
+      sub: 'Retinal · PDRN · Booster Pro Night',
+      special: { icon:'⚡', title:'Booster Pro Night', text:'Use Medicube Mini Booster Pro with PDRN Exosome Shot 200 for 3–5 min in upward lifting motions.' },
+      steps: [
+        { name:'Double Cleanse', brand:'', note:'Oil cleanser first → water-based cleanser.', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'PDRN primes skin before actives.', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'Tone and prep skin for actives.', tags:[] },
+        { name:'PDRN Exosome Shot 200', brand:'Medicube', note:'Apply then use Booster Pro over it 3–5 min.', tags:['device'] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'Second PDRN layer — builds regeneration.', tags:['new'] },
+        { name:'Centella Ampoule', brand:'Skin 1004', note:'Calming bridge layer before retinal.', tags:[] },
+        { name:'Medicine Hyaluronic Peptide Serum', brand:'Medicine', note:'Peptide lifting serum — fills the peptide gap.', tags:['new'] },
+        { name:'Celimax Retinal Shot', brand:'Celimax', note:'Most powerful anti-aging step. Face only, avoid eyes.', tags:['key'] },
+        { name:'Beauty of Joseon Eye Serum — Eye only', brand:'Beauty of Joseon', note:'Retinal for eye area only.', tags:[] },
+        { name:'PDRN Pink Collagen Capsule Cream', brand:'Medicube', note:'Seal in retinal + collagen repair overnight.', tags:[] },
+      ]
+    }
+  },
+  1: { // TUESDAY
+    am: {
+      sub: 'Vitamin C · Brightening · Protect',
+      special: null,
+      steps: [
+        { name:'Gentle Cleanser', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'Damp skin application.', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'', tags:['new'] },
+        { name:'Black Rice Hyaluronic Serum', brand:'Haruharu Wonder', note:'', tags:[] },
+        { name:'Ascorbyl Glucoside 12%', brand:'The Ordinary', note:'AM only.', tags:['key'] },
+        { name:'Caffeine Solution 5% — Eye', brand:'The Ordinary', note:'', tags:[] },
+        { name:'L\'Oréal Revitalift Eye Cream — Eye', brand:'L\'Oréal', note:'Alternating eye product. Pro-retinol + lifting.', tags:[] },
+        { name:'Anua Ceramide Barrier Cream', brand:'Anua', note:'Reinforce barrier before tonight\'s AHA exfoliation.', tags:[] },
+        { name:'Beauty of Joseon Relief Sun SPF 50+', brand:'Beauty of Joseon', note:'Centella + Rice — soothes post-retinal skin. Use Tue / Thu / Sat.', tags:['spf','new'] },
+      ]
+    },
+    pm: {
+      sub: 'AHA / BHA / PHA Exfoliation Night',
+      special: { icon:'🧪', title:'Exfoliation Night', text:'Skip TIRTIR tonight to avoid double exfoliation. Use toning pad only, then hydrate before acids.' },
+      steps: [
+        { name:'Double Cleanse', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'Use pad only — skip TIRTIR tonight.', tags:[] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'Pre-hydrate before acids.', tags:[] },
+        { name:'Centella Ampoule', brand:'Skin 1004', note:'Buffer layer before acid cream.', tags:[] },
+        { name:'Some By Mi AHA BHA PHA Cream', brand:'Some By Mi', note:'Face only, avoid eye area. Triple exfoliation.', tags:['key'] },
+        { name:'Beauty of Joseon Eye Serum — Eye only', brand:'Beauty of Joseon', note:'', tags:[] },
+        { name:'Medicine Triple Collagen Cream', brand:'Medicine', note:'Firming collagen moisturizer on acid nights.', tags:['new'] },
+        { name:'Elizabeth Arden Good Night Sleep Cream', brand:'Elizabeth Arden', note:'Rich overnight recovery seal.', tags:[] },
+      ]
+    }
+  },
+  2: { // WEDNESDAY
+    am: {
+      sub: 'Calm · Antioxidant · Hydration',
+      special: null,
+      steps: [
+        { name:'Gentle Cleanser', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'Centella Ampoule', brand:'Skin 1004', note:'Soothe skin after last night\'s AHA exfoliation.', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'', tags:['new'] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'', tags:[] },
+        { name:'Caffeine Solution 5% — Eye', brand:'The Ordinary', note:'', tags:[] },
+        { name:'Hydro Boost Water Gel', brand:'Neutrogena', note:'Lightweight moisture before retinol night.', tags:[] },
+        { name:'Round Lab SPF 50+', brand:'Round Lab', note:'Use Mon / Wed / Fri / Sun.', tags:['spf','new'] },
+      ]
+    },
+    pm: {
+      sub: 'Biodance PDRN Mask + Retinol Night',
+      special: { icon:'🌿', title:'Biodance Mask Night', text:'Apply Biodance Caviar PDRN mask for 20–30 min. Pat remaining essence in — do not rinse. Then continue routine.' },
+      steps: [
+        { name:'Double Cleanse', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'Biodance Caviar PDRN Sheet Mask', brand:'Biodance', note:'Leave 20–30 min. Pat essence in, do not rinse.', tags:['mask','new'] },
+        { name:'VT Reedle Shot 300', brand:'VT Cosmetics', note:'After mask — micro-needle delivery of EGF + peptides.', tags:['device'] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'Sandwich hydration before retinol.', tags:[] },
+        { name:'Medicine Hyaluronic Peptide Serum', brand:'Medicine', note:'Peptide lifting layer before retinol.', tags:['new'] },
+        { name:'Retinol 0.5% in Squalane', brand:'The Ordinary', note:'Apply to dry skin.', tags:['key'] },
+        { name:'Beauty of Joseon Eye Serum — Eye only', brand:'Beauty of Joseon', note:'', tags:[] },
+        { name:'Elizabeth Arden Good Night Sleep Cream', brand:'Elizabeth Arden', note:'Rich seal after mask + retinol night.', tags:[] },
+      ]
+    }
+  },
+  3: { // THURSDAY
+    am: {
+      sub: 'Vitamin C · PDRN Glow · Protect',
+      special: null,
+      steps: [
+        { name:'Gentle Cleanser', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'', tags:['new'] },
+        { name:'Black Rice Hyaluronic Serum', brand:'Haruharu Wonder', note:'', tags:[] },
+        { name:'Ascorbyl Glucoside 12%', brand:'The Ordinary', note:'AM only.', tags:['key'] },
+        { name:'Caffeine Solution 5% — Eye', brand:'The Ordinary', note:'', tags:[] },
+        { name:'Deep Vita C Capsule Cream', brand:'Medicube', note:'', tags:[] },
+        { name:'Beauty of Joseon Relief Sun SPF 50+', brand:'Beauty of Joseon', note:'Centella + Rice. Use Tue / Thu / Sat.', tags:['spf','new'] },
+      ]
+    },
+    pm: {
+      sub: 'Retinal · PDRN · Booster Pro Night',
+      special: { icon:'⚡', title:'Booster Pro Night', text:'Use Medicube Mini Booster Pro with PDRN Exosome Shot 200 for 3–5 min in upward lifting motions.' },
+      steps: [
+        { name:'Double Cleanse', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'PDRN Exosome Shot 200', brand:'Medicube', note:'Apply, use Booster Pro for 3–5 min.', tags:['device'] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'Amplifies PDRN system before retinal.', tags:['new'] },
+        { name:'Centella Ampoule', brand:'Skin 1004', note:'', tags:[] },
+        { name:'Medicine Hyaluronic Peptide Serum', brand:'Medicine', note:'Peptide lifting layer before retinal.', tags:['new'] },
+        { name:'Celimax Retinal Shot', brand:'Celimax', note:'Most powerful anti-aging step. Face only, avoid eyes.', tags:['key'] },
+        { name:'Beauty of Joseon Eye Serum — Eye only', brand:'Beauty of Joseon', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Capsule Cream', brand:'Medicube', note:'', tags:[] },
+      ]
+    }
+  },
+  4: { // FRIDAY
+    am: {
+      sub: 'Barrier · Calm · Hydration',
+      special: null,
+      steps: [
+        { name:'Gentle Cleanser', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'Centella Ampoule', brand:'Skin 1004', note:'Soothe after retinol night.', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'', tags:['new'] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'', tags:[] },
+        { name:'Caffeine Solution 5% — Eye', brand:'The Ordinary', note:'', tags:[] },
+        { name:'Anua Ceramide Barrier Cream', brand:'Anua', note:'Reinforce barrier before tonight\'s AHA.', tags:[] },
+        { name:'Round Lab SPF 50+', brand:'Round Lab', note:'Use Mon / Wed / Fri / Sun.', tags:['spf','new'] },
+      ]
+    },
+    pm: {
+      sub: 'AHA/BHA + Weekly Barrier Mask',
+      special: { icon:'🛡️', title:'DRMTLGY Barrier Mask Night', text:'Apply DRMTLGY Barrier Repair Mask as final step and leave on overnight. Weekly barrier reset.' },
+      steps: [
+        { name:'Double Cleanse', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'Skip TIRTIR tonight — avoid double exfoliation.', tags:[] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'Pre-hydrate before acids.', tags:[] },
+        { name:'Some By Mi AHA BHA PHA Cream', brand:'Some By Mi', note:'2nd exfoliation of the week.', tags:['key'] },
+        { name:'Beauty of Joseon Eye Serum — Eye only', brand:'Beauty of Joseon', note:'', tags:[] },
+        { name:'DRMTLGY Barrier Repair Mask', brand:'DRMTLGY', note:'Apply as sleeping mask. Leave overnight. Weekly reset.', tags:['mask'] },
+      ]
+    }
+  },
+  5: { // SATURDAY
+    am: {
+      sub: 'Vitamin C · Brightening · Glow',
+      special: null,
+      steps: [
+        { name:'Gentle Cleanser', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'', tags:['new'] },
+        { name:'Black Rice Hyaluronic Serum', brand:'Haruharu Wonder', note:'', tags:[] },
+        { name:'Ascorbyl Glucoside 12%', brand:'The Ordinary', note:'AM only.', tags:['key'] },
+        { name:'L\'Oréal Revitalift Eye Cream — Eye', brand:'L\'Oréal', note:'', tags:[] },
+        { name:'Deep Vita C Capsule Cream', brand:'Medicube', note:'', tags:[] },
+        { name:'Beauty of Joseon Relief Sun SPF 50+', brand:'Beauty of Joseon', note:'Use Tue / Thu / Sat.', tags:['spf','new'] },
+      ]
+    },
+    pm: {
+      sub: 'Retinol · Peptide · Deep Repair',
+      special: null,
+      steps: [
+        { name:'Double Cleanse', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'PDRN Exosome Shot 200', brand:'Medicube', note:'No device tonight — apply and let absorb.', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'', tags:['new'] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'Sandwich before retinol.', tags:[] },
+        { name:'Medicine Hyaluronic Peptide Serum', brand:'Medicine', note:'', tags:['new'] },
+        { name:'Retinol 0.5% in Squalane', brand:'The Ordinary', note:'Apply to dry skin.', tags:['key'] },
+        { name:'Beauty of Joseon Eye Serum — Eye only', brand:'Beauty of Joseon', note:'', tags:[] },
+        { name:'Medicine Triple Collagen Cream', brand:'Medicine', note:'Firming collagen final layer.', tags:['new'] },
+      ]
+    }
+  },
+  6: { // SUNDAY
+    am: {
+      sub: 'Rest · Calm · Minimal',
+      special: null,
+      steps: [
+        { name:'Extra Gentle Cleanser / Micellar', brand:'', note:'True rest day — lightest cleanse possible.', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'Centella Ampoule', brand:'Skin 1004', note:'Soothe and restore after a full week of actives.', tags:[] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'', tags:['new'] },
+        { name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary', note:'', tags:[] },
+        { name:'Caffeine Solution 5% — Eye', brand:'The Ordinary', note:'', tags:[] },
+        { name:'Anua Ceramide Barrier Cream', brand:'Anua', note:'', tags:[] },
+        { name:'Round Lab SPF 50+', brand:'Round Lab', note:'Use Mon / Wed / Fri / Sun.', tags:['spf','new'] },
+      ]
+    },
+    pm: {
+      sub: 'Dr. Jart Mask + Full Recovery Night',
+      special: { icon:'💎', title:'Dr. Jart Cryo Rubber Mask', text:'Apply activating serum first, then the rubber mask sheet. Leave 30 min, peel off from edges. Pat remaining serum in. No retinoid tonight.' },
+      steps: [
+        { name:'Double Cleanse', brand:'', note:'', tags:[] },
+        { name:'PDRN Pink Collagen Toning Gel Pad', brand:'Medicube', note:'', tags:[] },
+        { name:'TIRTIR Milk Skin Toner', brand:'TIRTIR', note:'', tags:[] },
+        { name:'Centella Ampoule', brand:'Skin 1004', note:'', tags:[] },
+        { name:'Dr. Jart Cryo Rubber Firming Mask', brand:'Dr. Jart', note:'Serum first, then rubber mask. Leave 30 min, peel off.', tags:['mask','new'] },
+        { name:'PDRN Hyaluronic Acid Capsule 100 Serum', brand:'Anua', note:'Lock in lifting effect after mask.', tags:['new'] },
+        { name:'PDRN Pink Collagen Capsule Cream', brand:'Medicube', note:'', tags:[] },
+        { name:'L\'Oréal Revitalift Eye Cream — Eye only', brand:'L\'Oréal', note:'', tags:[] },
+        { name:'Medicine Triple Collagen Cream', brand:'Medicine', note:'Collagen-rich seal over mask treatment.', tags:['new'] },
+        { name:'Elizabeth Arden Good Night Sleep Cream', brand:'Elizabeth Arden', note:'Richest seal of the week. Deep overnight recovery.', tags:[] },
+      ]
+    }
+  }
+};
+
+const tips = [
+  { icon:'🥪', title:'The Sandwich Technique', body:'HA serum → 30 sec → retinol/retinal → 60 sec → moisturizer. This sandwiches the retinoid between hydration layers, maximizing efficacy while minimizing dryness.' },
+  { icon:'⚡', title:'Retinal is Your MVP', body:'Retinal (retinaldehyde) converts to retinoic acid in just one step — making it ~10× more effective than retinol. Your Celimax Retinal Shot is the single most powerful anti-aging product in your kit.' },
+  { icon:'🧬', title:'Your 4-Layer PDRN System', body:'You have PDRN working in 4 layers: toning pad → Anua serum → Exosome Shot 200 → PDRN Capsule Cream. Combined with the Booster Pro, this rivals clinical aesthetic treatments.' },
+  { icon:'☀️', title:'Two SPFs, One Rule', body:'Beauty of Joseon Relief Sun on Tue/Thu/Sat mornings — its Centella + Rice formula soothes retinoid-sensitized skin. Round Lab on all other days. Never layer both at once.' },
+  { icon:'⏱️', title:'Wait Times Matter', body:'Allow 20–30 seconds between each product. Vitamin C needs a full 60 seconds before the next step. Rushing causes pilling and dramatically reduces absorption.' },
+  { icon:'🎭', title:'3 Masks, 3 Purposes', body:'Biodance (Wed) = PDRN regeneration before retinol. DRMTLGY (Fri) = barrier reset after acids. Dr. Jart (Sun) = collagen firming before new week. Each is placed exactly where it has the most impact.' },
+  { icon:'❄️', title:'Store Retinal Correctly', body:'Retinal degrades rapidly with light and heat. Store your Celimax Retinal Shot in the fridge or a dark drawer. Always apply to completely dry skin — never damp.' },
+  { icon:'👁️', title:'Rotate Eye Products', body:'Beauty of Joseon (retinal) = PM retinoid nights. L\'Oréal Revitalift = alternate nights. Caffeine Solution = AM depuffing only. Never stack all three at once.' },
+  { icon:'📅', title:'Results Timeline', body:'Hydration: days. Brightening: 4–6 weeks. Wrinkle reduction: 12 weeks minimum. PDRN regeneration: 6–8 weeks. Collagen remodeling: 16+ weeks. Consistency is the only shortcut.' },
+  { icon:'🚫', title:'Never Combine', body:'Retinal/Retinol + AHA/BHA same night. Vitamin C at night. VT Reedle Shot on acid nights. TIRTIR toner on AHA evenings. Booster Pro after exfoliation. Two SPFs layered.' },
+];
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let currentDay = 0;
+let currentSession = 'am';
+let checkedSteps = {};
+let currentView = 'home';
+
+function getKey(d, s, i) { return `${d}-${s}-${i}`; }
+
+// ══════════════════════════════════════════════
+// RENDER STEPS
+// ══════════════════════════════════════════════
+function renderSteps() {
+  const data = routines[currentDay][currentSession];
+  const container = document.getElementById('steps-container');
+  container.innerHTML = '';
+
+  // Session info
+  const icon = currentSession === 'am' ? '☀️' : '🌙';
+  const label = currentSession === 'am' ? 'Morning Routine' : 'Night Routine';
+  container.innerHTML += `
+    <div class="session-info">
+      <div class="si-icon">${icon}</div>
+      <div><div class="si-title">${label}</div><div class="si-sub">${data.sub}</div></div>
+    </div>`;
+
+  // Special note
+  if (data.special) {
+    container.innerHTML += `
+      <div class="special-note">
+        <div class="sn-icon">${data.special.icon}</div>
+        <div><div class="sn-title">${data.special.title}</div><div class="sn-text">${data.special.text}</div></div>
+      </div>`;
+  }
+
+  container.innerHTML += `<div class="section-header">Steps — tap to check off</div>`;
+
+  data.steps.forEach((step, i) => {
+    const key = getKey(currentDay, currentSession, i);
+    const done = checkedSteps[key] || false;
+    const isNew = step.tags.includes('new');
+    const numClass = currentSession === 'am' ? 'am-num' : 'pm-num';
+    let tagsHtml = '';
+    if (step.tags.includes('spf')) tagsHtml += '<span class="tag tag-spf">SPF</span>';
+    if (step.tags.includes('key')) tagsHtml += '<span class="tag tag-key">Active</span>';
+    if (step.tags.includes('new')) tagsHtml += '<span class="tag tag-new">New</span>';
+    if (step.tags.includes('mask')) tagsHtml += '<span class="tag tag-mask">Mask</span>';
+    if (step.tags.includes('device')) tagsHtml += '<span class="tag tag-device">+Device</span>';
+
+    const card = document.createElement('div');
+    card.className = `step-card${isNew ? ' is-new' : ''}${done ? ' done' : ''}`;
+    card.style.animationDelay = `${i * 0.04}s`;
+    card.innerHTML = `
+      <div class="step-num ${done ? 'done-num' : numClass}">${done ? '✓' : i+1}</div>
+      <div class="step-content">
+        <div class="step-name">${step.name} ${tagsHtml}</div>
+        ${step.brand ? `<div class="step-brand">${step.brand}</div>` : ''}
+        ${step.note ? `<div class="step-note">${step.note}</div>` : ''}
+      </div>
+      <div class="step-check">
+        <svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>`;
+    card.onclick = () => toggleStep(key, card, i);
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function toggleStep(key, card, i) {
+  checkedSteps[key] = !checkedSteps[key];
+  const done = checkedSteps[key];
+  card.classList.toggle('done', done);
+  const numEl = card.querySelector('.step-num');
+  const isAm = currentSession === 'am';
+  numEl.className = `step-num ${done ? 'done-num' : (isAm ? 'am-num' : 'pm-num')}`;
+  numEl.textContent = done ? '✓' : i+1;
+  updateProgress();
+  if (done) showToast('Step done ✓');
+}
+
+function updateProgress() {
+  const data = routines[currentDay][currentSession];
+  const total = data.steps.length;
+  let done = 0;
+  data.steps.forEach((_, i) => {
+    if (checkedSteps[getKey(currentDay, currentSession, i)]) done++;
+  });
+  const pct = total > 0 ? Math.round((done/total)*100) : 0;
+  document.getElementById('prog-label').textContent = `${done} of ${total} steps done`;
+  document.getElementById('prog-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+// ══════════════════════════════════════════════
+// DAY / SESSION SELECTION
+// ══════════════════════════════════════════════
+function selectDay(idx, el) {
+  currentDay = idx;
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderSteps();
+}
+
+function selectSession(s) {
+  currentSession = s;
+  document.getElementById('btn-am').className = 'session-btn' + (s==='am' ? ' active-am' : '');
+  document.getElementById('btn-pm').className = 'session-btn' + (s==='pm' ? ' active-pm' : '');
+  renderSteps();
+}
+
+// ══════════════════════════════════════════════
+// WEEK VIEW
+// ══════════════════════════════════════════════
+function renderWeek() {
+  const c = document.getElementById('week-content');
+  c.innerHTML = '';
+  DAYS.forEach((day, i) => {
+    const r = routines[i];
+    const amCount = r.am.steps.length;
+    const pmCount = r.pm.steps.length;
+    const hasMask = r.pm.special && r.pm.special.title.includes('Mask');
+    const hasBooster = r.pm.special && r.pm.special.title.includes('Booster');
+
+    const div = document.createElement('div');
+    div.className = 'week-day-card';
+    div.innerHTML = `
+      <div class="wdc-header" onclick="toggleWeekDay(${i})">
+        <div>
+          <div class="wdc-day">${day}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;">${r.am.sub.split('·')[0].trim()}</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          ${hasMask ? '<span class="tag tag-mask">Mask</span>' : ''}
+          ${hasBooster ? '<span class="tag tag-device">Booster</span>' : ''}
+          <span class="tag tag-new" style="background:none;border:none;color:var(--muted);">${amCount+pmCount} steps</span>
+          <div class="chevron" id="chev-${i}">▾</div>
+        </div>
+      </div>
+      <div class="wdc-body" id="wdb-${i}">
+        <div class="wdc-section">
+          <div class="wdc-label am-label">☀ Morning — ${amCount} steps</div>
+          ${r.am.steps.map(s=>`<div class="wdc-step"><strong>${s.name}</strong>${s.brand?' · '+s.brand:''}</div>`).join('')}
+        </div>
+        <div class="wdc-section" style="margin-top:10px;">
+          <div class="wdc-label pm-label">🌙 Night — ${pmCount} steps</div>
+          ${r.pm.steps.map(s=>`<div class="wdc-step"><strong>${s.name}</strong>${s.brand?' · '+s.brand:''}</div>`).join('')}
+        </div>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+function toggleWeekDay(i) {
+  const body = document.getElementById('wdb-'+i);
+  const chev = document.getElementById('chev-'+i);
+  const open = body.classList.toggle('open');
+  chev.classList.toggle('open', open);
+}
+
+// ══════════════════════════════════════════════
+// TIPS VIEW
+// ══════════════════════════════════════════════
+function renderTips() {
+  const c = document.getElementById('tips-content');
+  c.innerHTML = '';
+  tips.forEach(t => {
+    c.innerHTML += `
+      <div class="tip-card">
+        <div class="tip-icon">${t.icon}</div>
+        <div class="tip-title">${t.title}</div>
+        <div class="tip-body">${t.body}</div>
+      </div>`;
+  });
+}
+
+// ══════════════════════════════════════════════
+// VIEW SWITCHING
+// ══════════════════════════════════════════════
+function switchView(v) {
+  currentView = v;
+  document.getElementById('home-view').style.display = v==='home' ? 'block' : 'none';
+  document.getElementById('week-view').style.display = v==='week' ? 'block' : 'none';
+  document.getElementById('tips-view').style.display = v==='tips' ? 'block' : 'none';
+  ['home','week','tips'].forEach(n => {
+    document.getElementById('nav-'+n).classList.toggle('active', n===v);
+  });
+  if (v==='week') renderWeek();
+  if (v==='tips') renderTips();
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ══════════════════════════════════════════════
+// CLOCK + AUTO-SELECT TODAY
+// ══════════════════════════════════════════════
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('clock').textContent = `${h}:${m}`;
+}
+
+function initToday() {
+  const now = new Date();
+  // 0=Sun,1=Mon...6=Sat → remap to Mon=0
+  const jsDay = now.getDay();
+  const dayIdx = jsDay === 0 ? 6 : jsDay - 1;
+  currentDay = dayIdx;
+  const dayBtns = document.querySelectorAll('.day-btn');
+  dayBtns.forEach(b => b.classList.remove('active'));
+  dayBtns[dayIdx].classList.add('active');
+  dayBtns[dayIdx].scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+
+  document.getElementById('today-display').textContent = DAYS[dayIdx];
+
+  // Auto session by time
+  const hour = now.getHours();
+  if (hour >= 18 || hour < 4) {
+    currentSession = 'pm';
+    document.getElementById('btn-am').className = 'session-btn';
+    document.getElementById('btn-pm').className = 'session-btn active-pm';
+  }
+}
+
+updateClock();
+setInterval(updateClock, 60000);
+initToday();
+renderSteps();
+</script>
+</body>
+</html>
